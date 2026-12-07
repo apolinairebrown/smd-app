@@ -7,6 +7,9 @@ from decimal import Decimal
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.middleware.cors import (
+    CORSMiddleware,  # bring in FastAPI's tool that adds CORS permission headers
+)
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -20,6 +23,23 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ledger", lifespan=lifespan)
+
+# The origins of the web pages that may call this API from a browser.  # lab comment: what the list is for
+CORS_ORIGINS = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+]  # the two addresses our page can have on this computer
+
+app.add_middleware(  # plug an extra layer into the API that runs on every request
+    CORSMiddleware,  # the layer that adds the "you're allowed" headers
+    allow_origins=CORS_ORIGINS,  # only these pages are allowed, never "everyone"
+    allow_methods=[
+        "GET",
+        "POST",
+        "DELETE",
+    ],  # the actions the page uses: read, add, delete
+    allow_headers=["Content-Type"],  # allow the header that says "this body is JSON"
+)  # end of the middleware setup
 
 
 def get_session() -> Iterator[Session]:

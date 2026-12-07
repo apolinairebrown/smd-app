@@ -1,0 +1,51 @@
+<!DOCTYPE html> <!-- tells the browser this is a modern HTML5 page -->
+<html lang="en"> <!-- start of the page, written in English -->
+<head> <!-- settings about the page, not shown on screen -->
+  <meta charset="utf-8"> <!-- use UTF-8 so any character displays correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- fit the page to phone and laptop screens -->
+  <title>ledger</title> <!-- the text on the browser tab -->
+  <link rel="icon" href="data:,"> <!-- empty tab icon so the browser stops asking for favicon.ico -->
+  <link rel="stylesheet" href="style.css"> <!-- load our styles from style.css -->
+  <script src="config.js" defer></script> <!-- load the API address first; defer = run after the page is built -->
+  <script src="app.js" defer></script> <!-- load our app logic, also after the page is built -->
+</head> <!-- end of the settings -->
+<body> <!-- everything visible starts here -->
+  <h1>ledger</h1> <!-- the main heading of the page -->
+  <p id="message"></p> <!-- empty spot where we'll show errors and messages -->
+
+  <section> <!-- the balances block -->
+    <h2>Balances</h2> <!-- heading for the balances -->
+    <ul id="accounts"></ul> <!-- empty list that JavaScript fills with each account's balance -->
+  </section> <!-- end of balances -->
+
+  <section> <!-- the new-transaction block -->
+    <h2>New transaction</h2> <!-- heading for the form -->
+    <form id="new-transaction"> <!-- the form JavaScript listens to when you press Add -->
+      <label>Date <input name="date" type="date" required></label> <!-- date picker, must be filled -->
+      <label>Account <input name="account" required></label> <!-- which account, must be filled -->
+      <label>Description <input name="description" required></label> <!-- what it was, must be filled -->
+      <label>Category <input name="category" required></label> <!-- e.g. food or rent, must be filled -->
+      <label>Amount <input name="amount" placeholder="-12.50" required></label> <!-- amount as text; negative = money out -->
+      <button type="submit">Add</button> <!-- button that submits the form -->
+    </form> <!-- end of the form -->
+  </section> <!-- end of new transaction -->
+
+  <section> <!-- the transactions block -->
+    <h2>Transactions</h2> <!-- heading for the table -->
+    <table id="transactions"> <!-- table JavaScript fills with every transaction -->
+      <thead> <!-- the header row area -->
+        <tr> <!-- one header row -->
+          <th>Id</th> <!-- column: transaction id -->
+          <th>Date</th> <!-- column: date -->
+          <th>Account</th> <!-- column: account -->
+          <th>Description</th> <!-- column: description -->
+          <th>Category</th> <!-- column: category -->
+          <th class="amount">Amount</th> <!-- column: amount, styled to line up on the right -->
+          <th></th> <!-- empty column for the Delete button -->
+        </tr> <!-- end of header row -->
+      </thead> <!-- end of header area -->
+      <tbody></tbody> <!-- empty body JavaScript fills with one row per transaction -->
+    </table> <!-- end of the table -->
+  </section> <!-- end of transactions -->
+</body> <!-- end of visible content -->
+</html> <!-- end of the page -->

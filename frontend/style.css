@@ -1,0 +1,43 @@
+body { /* styles for the whole page */
+  font-family: system-ui, sans-serif; /* use the computer's normal clean font */
+  max-width: 60rem; /* don't let the page get too wide to read */
+  margin: 2rem auto; /* space at the top, and center the page */
+  padding: 0 1rem; /* a little space on the left and right */
+} /* end of page styles */
+
+form { /* styles for the new-transaction form */
+  display: flex; /* lay the fields out in a row */
+  flex-wrap: wrap; /* wrap to a new line if they don't fit */
+  gap: 0.5rem 1rem; /* space between the fields */
+  align-items: end; /* line the fields up along the bottom */
+} /* end of form styles */
+
+label { /* styles for each field's label */
+  display: flex; /* treat label and input as one block */
+  flex-direction: column; /* put the label text above its input box */
+  font-size: 0.9rem; /* slightly smaller text */
+} /* end of label styles */
+
+table { /* styles for the transactions table */
+  border-collapse: collapse; /* merge cell borders into single lines */
+  width: 100%; /* use the full width of the page */
+} /* end of table styles */
+
+th, /* header cells... */
+td { /* ...and normal cells */
+  border-bottom: 1px solid #ddd; /* a light gray line under each row */
+  padding: 0.3rem 0.5rem; /* space inside each cell */
+  text-align: left; /* text starts on the left */
+} /* end of cell styles */
+
+.amount { /* anything marked class="amount" */
+  text-align: right; /* line numbers up on the right so decimals align */
+} /* end of amount style */
+
+.error { /* messages marked as errors */
+  color: #b00020; /* show them in red */
+} /* end of error style */
+
+.ok { /* messages marked as success */
+  color: #1b5e20; /* show them in green */
+} /* end of ok style */
