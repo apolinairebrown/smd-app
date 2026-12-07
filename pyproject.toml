@@ -26,5 +26,6 @@ dev = [
     "ruff>=0.17.4",
 ]
 
-[tool.ruff.lint]
+[tool.ruff.lint]  # settings for Ruff's checker
+ignore = ["E501"]  # allow long lines so presenter notes can sit beside the code
 select = ["E", "F", "I", "B", "UP", "SIM"]

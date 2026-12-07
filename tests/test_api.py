@@ -89,3 +89,49 @@ def test_delete_a_transaction(client):
 
     assert response.status_code == 204
     assert client.get("/api/transactions/1").status_code == 404
+
+
+FRONTEND = "http://localhost:5500"  # the page's origin, the one the API should allow
+
+
+def test_cors_allows_the_frontend(client):  # test 1: our page is allowed
+    response = client.get(
+        "/api/accounts", headers={"Origin": FRONTEND}
+    )  # ask like a browser on our page would
+
+    assert response.status_code == 200  # the API answered normally
+    assert (
+        response.headers["access-control-allow-origin"] == FRONTEND
+    )  # and gave our page permission
+
+
+def test_cors_ignores_other_origins(client):  # test 2: a random site is not allowed
+    response = client.get(
+        "/api/accounts", headers={"Origin": "https://example.com"}
+    )  # ask as if from some other site
+
+    assert response.status_code == 200  # the API still answers
+    assert (
+        "access-control-allow-origin" not in response.headers
+    )  # but gives no permission, so a browser would block it
+
+
+def test_cors_preflight_of_a_post(
+    client,
+):  # test 3: the "am I allowed?" check before a POST
+    response = client.options(  # send an OPTIONS request, the preflight
+        "/api/transactions",  # to the endpoint the form posts to
+        headers={  # the headers a browser sends with a preflight
+            "Origin": FRONTEND,  # who's asking
+            "Access-Control-Request-Method": "POST",  # what method it wants to use
+            "Access-Control-Request-Headers": "content-type",  # what header it wants to send
+        },  # end of the headers
+    )  # end of the request
+
+    assert response.status_code == 200  # the preflight succeeded
+    assert (
+        response.headers["access-control-allow-origin"] == FRONTEND
+    )  # our page is allowed
+    assert (
+        "POST" in response.headers["access-control-allow-methods"]
+    )  # and POST is on the allowed list
