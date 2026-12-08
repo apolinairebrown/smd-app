@@ -1,0 +1,59 @@
+# The whole application on your laptop: docker compose up --build
+services:
+  # The API: built from our own Dockerfile.
+  api:
+    # Build the image from the Dockerfile in this folder.
+    build: .
+    # The API's settings, read by settings.py.
+    environment:
+      # Connect to the db service as user ledger, with the password from .env.
+      DATABASE_URL: postgresql://ledger:${POSTGRES_PASSWORD}@db:5432/ledger
+      # Allow the page that nginx serves on port 8080.
+      CORS_ORIGINS: http://localhost:8080
+    # Start the API only once PostgreSQL passes its health check.
+    depends_on:
+      db:
+        condition: service_healthy
+    # Connect port 8000 on the Mac to port 8000 in the container.
+    ports:
+      - "8000:8000"
+
+  # The database: the official PostgreSQL 18 image.
+  db:
+    image: postgres:18
+    # Create the user, the password from .env, and the database on first start.
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in the file .env}
+      POSTGRES_DB: ledger
+    # Publish PostgreSQL on the Mac, so the laptop's ledger import can reach it.
+    ports:
+      - "5432:5432"
+    # Keep the data in a named volume, so it survives docker compose down.
+    volumes:
+      - pgdata:/var/lib/postgresql
+    # Every 2 seconds, ask PostgreSQL if it's ready; this is what "healthy" means.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d ledger"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  # The web page: nginx serving the frontend folder.
+  web:
+    image: nginx:1.29-alpine
+    # Show our frontend folder as nginx's website, read-only.
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    # Open the page at http://localhost:8080 on the Mac.
+    ports:
+      - "8080:80"
+    # Start after the API.
+    depends_on:
+      - api
+
+# The named volume where PostgreSQL keeps its data.
+volumes:
+  pgdata:
+
+  

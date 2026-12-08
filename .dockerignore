@@ -1,0 +1,21 @@
+# Not sent to Docker when it builds the image.
+# Git history: not needed to run the app, and it's big.
+.git/
+# GitHub workflow files: only used by CI on GitHub.
+.github/
+# Your Mac's virtual environment: the image builds its own Linux one.
+.venv/
+# Python's compiled-file caches.
+__pycache__/
+# pytest's leftover cache.
+.pytest_cache/
+# Ruff's leftover cache.
+.ruff_cache/
+# Local SQLite database files: your personal data stays out of the image.
+*.db
+# The secrets file: passwords must never be baked into an image.
+.env
+# Tests: they run in CI, not in production.
+tests/
+# The web page: nginx serves it from its own container instead.
+frontend/
